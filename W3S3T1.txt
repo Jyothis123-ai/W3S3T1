@@ -1,0 +1,877 @@
+show dbs;
+MITS   72.00 KiB
+admin        0 B
+local        0 B
+use placement_db;
+switched to db placement_db
+use placement_db;
+already on db placement_db
+db
+placement_db
+db.createCollection("students");
+{ ok: 1 }
+show collections;
+students
+db.createCollection("companies");
+{ ok: 1 }
+show collections;
+companies
+students
+db.createCollection("applications");
+{ ok: 1 }
+db.applications.drop();
+true
+db.createCollection("applications");
+{ ok: 1 }
+db.stats;
+[Function: stats] AsyncFunction {
+  apiVersions: [ 0, 0 ],
+  returnsPromise: true,
+  serverVersions: [ '0.0.0', '999.999.999' ],
+  topologies: [ 'ReplSet', 'Standalone', 'Sharded', 'LoadBalanced' ],
+  returnType: { type: 'unknown', attributes: {} },
+  deprecated: false,
+  platforms: [ 'Compass', 'Browser', 'CLI' ],
+  isDirectShellCommand: false,
+  acceptsRawInput: false,
+  shellCommandCompleter: undefined,
+  newShellCommandCompleter: undefined,
+  help: [Function (anonymous)] Help
+}
+help;
+Shell Help
+log	'log.info(<msg>)': Write a custom info/warn/error/fatal/debug message to the log file 'log.getPath()': Gets a path to the current log file
+use	Set current database
+show	'show databases'/'show dbs': Print a list of all available databases 'show collections'/'show tables': Print a list of all collections for current database 'show profile': Prints system.profile information 'show users': Print a list of all users for current database 'show roles': Print a list of all roles for current database 'show log <name>': Display log for current connection, if name is not set uses 'global' 'show logs': Print all logger names.
+exit	Quit the MongoDB shell with exit/exit()/.exit
+quit	Quit the MongoDB shell with quit/quit()
+Mongo	Create a new connection and return the Mongo object. Usage: new Mongo(URI, options [optional])
+connect	Create a new connection and return the Database object. Usage: connect(URI, username [optional], password [optional])
+it	result of the last line evaluated; use to further iterate
+version	Shell version
+load	Loads and runs a JavaScript file into the current shell environment
+enableTelemetry	Enables collection of anonymous usage data to improve the mongosh CLI
+disableTelemetry	Disables collection of anonymous usage data to improve the mongosh CLI
+passwordPrompt	Prompts the user for a password
+sleep	Sleep for the specified number of milliseconds
+print	Prints the contents of an object to the output
+printjson	Alias for print()
+convertShardKeyToHashed	Returns the hashed value for the input using the same hashing function as a hashed index.
+cls	Clears the screen like console.clear()
+isInteractive	Returns whether the shell will enter or has entered interactive mode
+For more information on usage: https://mongodb.com/docs/manual/reference/method
+use admin;
+switched to db admin
+use placement_db;
+switched to db placement_db
+db.students.insertOne({name:"KARTHI",age:20,Course:"Python"});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a32b350735ae17a514c96e9')
+}
+db.students.insertOne({name:"Muddu",age:21,Course:"Java"});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a32b366735ae17a514c96ea')
+}
+db.students.insertMany([{name:"Rohit",age:35,Course:"sports"},{name:"virat",age:35,course:"Maths"}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a32b3bf735ae17a514c96eb'),
+    '1': ObjectId('6a32b3bf735ae17a514c96ec')
+  }
+}
+db.companies.insertOne({name:"TCS",package:3.00});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a32b426735ae17a514c96ed')
+}
+db.companies.insertMany([{name:"wipro",package:5.00},{name:"cognizont",package:6.00}]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a32b4d5735ae17a514c96ee'),
+    '1': ObjectId('6a32b4d5735ae17a514c96ef')
+  }
+}
+db.applications.insertOne({name: "Alice",
+  email: "alice@example.com",
+  age: 28});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a32b522735ae17a514c96f0')
+}
+db.applications.insertMany([
+  { name: "Bob", age: 34 },
+  { name: "Charlie", age: 22 }
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a32b547735ae17a514c96f1'),
+    '1': ObjectId('6a32b547735ae17a514c96f2')
+  }
+}
+db.students.find();
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 20,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b366735ae17a514c96ea'),
+  name: 'Muddu',
+  age: 21,
+  Course: 'Java'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 35,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 35,
+  course: 'Maths'
+}
+db.applications.find();
+{
+  _id: ObjectId('6a32b522735ae17a514c96f0'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 28
+}
+{
+  _id: ObjectId('6a32b547735ae17a514c96f1'),
+  name: 'Bob',
+  age: 34
+}
+{
+  _id: ObjectId('6a32b547735ae17a514c96f2'),
+  name: 'Charlie',
+  age: 22
+}
+db.companies.find();
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 3
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ee'),
+  name: 'wipro',
+  package: 5
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.students.findOne({name:"muddu"});
+null
+db.students.findOne({name:"Muddu"});
+{
+  _id: ObjectId('6a32b366735ae17a514c96ea'),
+  name: 'Muddu',
+  age: 21,
+  Course: 'Java'
+}
+db.students.findOne({age:20});
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 20,
+  Course: 'Python'
+}
+db.companies.findOne({package:5});
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ee'),
+  name: 'wipro',
+  package: 5
+}
+db.applications.findOne({name:"Bob"});
+{
+  _id: ObjectId('6a32b547735ae17a514c96f1'),
+  name: 'Bob',
+  age: 34
+}
+db.students.findOne({ age: { $gt: 8 } });
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 20,
+  Course: 'Python'
+}
+db.students.find({ age: { $gt: 20 } });
+{
+  _id: ObjectId('6a32b366735ae17a514c96ea'),
+  name: 'Muddu',
+  age: 21,
+  Course: 'Java'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 35,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 35,
+  course: 'Maths'
+}
+db.students.updateOne({name:"Karthi"},{$set:{age:23}}
+SyntaxError: Unexpected token, expected "," (1:53)
+
+> 1 | db.students.updateOne({name:"Karthi"},{$set:{age:23}}
+    |                                                      ^
+db.students.updateOne({name:"Karthi"},{$set:{age:23}};
+SyntaxError: Unexpected token, expected "," (1:53)
+
+> 1 | db.students.updateOne({name:"Karthi"},{$set:{age:23}};
+    |                                                      ^
+db.students.updateOne({name:"Karthi"},{$set:{age:23}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.students.updateOne({name:"Karthi"},{$set:{name:"Karthik"});
+SyntaxError: Unexpected token, expected "," (1:60)
+
+> 1 | db.students.updateOne({name:"Karthi"},{$set:{name:"Karthik"});
+    |                                                             ^
+db.students.updateOne({name:"Karthi"},{$set:{name:"Karthik"}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.companies.updateOne({name:"TCS"},{$inc:{package:1000}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.students.insertMany([
+  {  name: "Alice", email: "alice@example.com", age: 28 },
+  {  name: "Bob", age: 34 },
+  {  name: "Charlie", age: 22 }
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a32b8f9735ae17a514c96f3'),
+    '1': ObjectId('6a32b8f9735ae17a514c96f4'),
+    '2': ObjectId('6a32b8f9735ae17a514c96f5')
+  }
+}
+db.students.updateMany(
+  {name:"Karthik" },
+  { $set: { applicationStatus: "Selected", task: 35 } }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.students.updateMany({},{$inc:{age:1}});
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 7,
+  modifiedCount: 7,
+  upsertedCount: 0
+}
+db.students.deleteOne({name:"Muddu"});
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.applications.deleteMany({age:20});
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+db.companies.deleteMany({name:"wipro"});
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.companies.deleteMany({package:{$le:5.00}});
+MongoServerError: unknown operator: $le
+db.companies.deleteMany({package:{$lt:5.00}});
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+db.students.find({age:{$gt:21}});
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+db.students.find({age:{$lt:21}});
+db.students.find({age:{$gte:21}});
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+db.companies.find({package:{$gte:5}});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.companies.find({package:{$lte:5}});
+db.students.find({name:"Rohit",age:36});
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+db.companies.find({name:"TCS",package:1003});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+db.students.find(course:{$in:["sports","science"]);
+SyntaxError: Unexpected token, expected "," (1:23)
+
+> 1 | db.students.find(course:{$in:["sports","science"]);
+    |                        ^
+db.students.find(course:{$in:["sports","science"]});
+SyntaxError: Unexpected token, expected "," (1:23)
+
+> 1 | db.students.find(course:{$in:["sports","science"]});
+    |                        ^
+db.students.find({course:{$in:["sports","science"]}});
+db.students.find({course:{$in:["sports","science"]}});
+db.students.find({Course:{$in:["sports","Maths"]}});
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+db.companies.find({name:{$in:["wipro","TCS"]}});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+db.companies.find({$or:[{name:"wipro"},{name:"TCS"}]});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+db.companies.find({$nin:[{name:"wipro"},{name:"TCS"}]});
+MongoServerError[BadValue]: unknown top level operator: $nin. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+db.companies.find({name:{$nin:["wipro","TCS"]}});
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.companies.find({package:{$nin:[5,6]}});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+db.students.find({ department: { $ne: "CSE" } })
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+db.companies.find({ location: { $ne: "Chennai" } })
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.students.find({ 
+  department: { $in: ["CSE", "ECE"] } 
+})
+db.companies.find({ 
+  location: { $in: ["Bangalore", "Hyderabad"] } 
+})
+db.companies.find({ 
+  location: { $ne: "Chennai" } 
+})
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.students.find({ 
+  department: { $in: ["CSE", "ECE", "EEE"] } 
+})
+db.companies.find({ 
+  location: { $in: ["Hyderabad", "Bangalore"] } 
+})
+db.students.find({ 
+  department: { $nin: ["Civil", "Mechanical"] } 
+})
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+db.students.find().sort({age:1});
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+db.students.find().sort({age:-1});
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+db.companies.find().sort({package:1});
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+db.companies.find().sort({package:-1});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.students.find().sort({name:1});
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+db.students.find().limit(3);
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36,
+  Course: 'sports'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36,
+  course: 'Maths'
+}
+db.students.companies.limit(5);
+TypeError: db.students.companies.limit is not a function
+db.students.companies.find().limit(5);
+db.companies.find().limit(5);
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.students.find().sort({ age: 1 }).limit(3)
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21,
+  Course: 'Python'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  email: 'alice@example.com',
+  age: 29
+}
+db.companies.find().sort({ package: 1 }).limit(3)
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+db.students.find({},{name:1});
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie'
+}
+db.students.find({},{name:1},{age:1});
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit'
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob'
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie'
+}
+db.students.find({},{name:1,age:1});
+{
+  _id: ObjectId('6a32b350735ae17a514c96e9'),
+  name: 'KARTHI',
+  age: 21
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96eb'),
+  name: 'Rohit',
+  age: 36
+}
+{
+  _id: ObjectId('6a32b3bf735ae17a514c96ec'),
+  name: 'virat',
+  age: 36
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f3'),
+  name: 'Alice',
+  age: 29
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f4'),
+  name: 'Bob',
+  age: 35
+}
+{
+  _id: ObjectId('6a32b8f9735ae17a514c96f5'),
+  name: 'Charlie',
+  age: 23
+}
+db.compsnies.find({},{name:1,package:1});
+db.companies.find({},{name:1,package:1});
+{
+  _id: ObjectId('6a32b426735ae17a514c96ed'),
+  name: 'TCS',
+  package: 1003
+}
+{
+  _id: ObjectId('6a32b4d5735ae17a514c96ef'),
+  name: 'cognizont',
+  package: 6
+}
+db.students.find({name:1});
+db.students.find({},{name:1,_id:0});
+{
+  name: 'KARTHI'
+}
+{
+  name: 'Rohit'
+}
+{
+  name: 'virat'
+}
+{
+  name: 'Alice'
+}
+{
+  name: 'Bob'
+}
+{
+  name: 'Charlie'
+}
+db.companies.find({},{name:1,_id:0,package:1});
+{
+  name: 'TCS',
+  package: 1003
+}
+{
+  name: 'cognizont',
+  package: 6
+}
+Atlas atlas-13hcgx-shard-0 [primary] placement_db
+
+
